@@ -12,6 +12,7 @@ module Stigg
               ?entity_id: String,
               ?feature_id: String,
               ?limit: Integer,
+              ?resource_id: String,
               ?x_account_id: String,
               ?x_environment_id: String,
               ?request_options: Stigg::request_opts
@@ -20,6 +21,7 @@ module Stigg
             def upsert: (
               String id,
               entity_entitlements: ::Array[Stigg::V1::Customers::Entities::EntitlementUpsertParams::EntityEntitlement],
+              ?resource_id: String,
               ?x_account_id: String,
               ?x_environment_id: String,
               ?request_options: Stigg::request_opts

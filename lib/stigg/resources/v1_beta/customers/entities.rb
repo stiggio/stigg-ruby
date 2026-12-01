@@ -13,11 +13,13 @@ module Stigg
           # Retrieves a single entity for the given customer by its identifier. Deprecated:
           # use `GET /api/v1/customers/{id}/entities/{entityId}`.
           #
-          # @overload retrieve(entity_id, id:, x_account_id: nil, x_environment_id: nil, request_options: {})
+          # @overload retrieve(entity_id, id:, resource_id: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
           #
           # @param entity_id [String] Path param: The entity identifier
           #
           # @param id [String] Path param: The customer identifier (owner) the entity belongs to
+          #
+          # @param resource_id [String] Query param: The customer's resource (subscription) whose own governance tree to
           #
           # @param x_account_id [String] Header param: Account ID — optional when authenticating with a user JWT (Bearer
           #
@@ -29,7 +31,9 @@ module Stigg
           #
           # @see Stigg::Models::V1Beta::Customers::EntityRetrieveParams
           def retrieve(entity_id, params)
+            query_params = [:resource_id]
             parsed, options = Stigg::V1Beta::Customers::EntityRetrieveParams.dump_request(params)
+            query = Stigg::Internal::Util.encode_query_params(parsed.slice(*query_params))
             id =
               parsed.delete(:id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -37,7 +41,8 @@ module Stigg
             @client.request(
               method: :get,
               path: ["api/v1-beta/customers/%1$s/entities/%2$s", id, entity_id],
-              headers: parsed.transform_keys(
+              query: query.transform_keys(resource_id: "resourceId"),
+              headers: parsed.except(*query_params).transform_keys(
                 x_account_id: "x-account-id",
                 x_environment_id: "x-environment-id"
               ),
@@ -54,7 +59,7 @@ module Stigg
           # Retrieves a paginated list of entities for the given customer. Deprecated: use
           # `GET /api/v1/customers/{id}/entities`.
           #
-          # @overload list(id, after: nil, before: nil, entity_type_id: nil, include_archived: nil, limit: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
+          # @overload list(id, after: nil, before: nil, entity_type_id: nil, include_archived: nil, limit: nil, resource_id: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
           #
           # @param id [String] Path param: The customer identifier (owner) the entities belong to
           #
@@ -68,6 +73,8 @@ module Stigg
           #
           # @param limit [Integer] Query param: Maximum number of items to return
           #
+          # @param resource_id [String] Query param: The customer's resource (subscription) whose own governance tree to
+          #
           # @param x_account_id [String] Header param: Account ID — optional when authenticating with a user JWT (Bearer
           #
           # @param x_environment_id [String] Header param: Environment ID — required when authenticating with a user JWT (Bea
@@ -78,7 +85,7 @@ module Stigg
           #
           # @see Stigg::Models::V1Beta::Customers::EntityListParams
           def list(id, params = {})
-            query_params = [:after, :before, :entity_type_id, :include_archived, :limit]
+            query_params = [:after, :before, :entity_type_id, :include_archived, :limit, :resource_id]
             parsed, options = Stigg::V1Beta::Customers::EntityListParams.dump_request(params)
             query = Stigg::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
@@ -86,7 +93,8 @@ module Stigg
               path: ["api/v1-beta/customers/%1$s/entities", id],
               query: query.transform_keys(
                 entity_type_id: "entityTypeId",
-                include_archived: "includeArchived"
+                include_archived: "includeArchived",
+                resource_id: "resourceId"
               ),
               headers: parsed.except(*query_params).transform_keys(
                 x_account_id: "x-account-id",
@@ -107,11 +115,13 @@ module Stigg
           # entity to restore it. Deprecated: use
           # `POST /api/v1/customers/{id}/entities/archive`.
           #
-          # @overload archive(id, ids:, x_account_id: nil, x_environment_id: nil, request_options: {})
+          # @overload archive(id, ids:, resource_id: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
           #
           # @param id [String] Path param: The customer identifier (owner) the entities belong to
           #
           # @param ids [Array<String>] Body param: Entity identifiers to act on
+          #
+          # @param resource_id [String] Query param: The customer's resource (subscription) whose own governance tree to
           #
           # @param x_account_id [String] Header param: Account ID — optional when authenticating with a user JWT (Bearer
           #
@@ -123,13 +133,16 @@ module Stigg
           #
           # @see Stigg::Models::V1Beta::Customers::EntityArchiveParams
           def archive(id, params)
-            parsed, options = Stigg::V1Beta::Customers::EntityArchiveParams.dump_request(params)
+            query_params = [:resource_id]
             header_params = {x_account_id: "x-account-id", x_environment_id: "x-environment-id"}
+            parsed, options = Stigg::V1Beta::Customers::EntityArchiveParams.dump_request(params)
+            query = Stigg::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               method: :post,
               path: ["api/v1-beta/customers/%1$s/entities/archive", id],
+              query: query.transform_keys(resource_id: "resourceId"),
               headers: parsed.slice(*header_params.keys).transform_keys(header_params),
-              body: parsed.except(*header_params.keys),
+              body: parsed.except(*query_params, *header_params.keys),
               model: Stigg::Models::V1Beta::Customers::EntityArchiveResponse,
               options: options
             )
@@ -145,11 +158,13 @@ module Stigg
           # restore it. Restores previously archived entities in bulk for the given customer
           # by id.
           #
-          # @overload unarchive(id, ids:, x_account_id: nil, x_environment_id: nil, request_options: {})
+          # @overload unarchive(id, ids:, resource_id: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
           #
           # @param id [String] Path param: The customer identifier (owner) the entities belong to
           #
           # @param ids [Array<String>] Body param: Entity identifiers to act on
+          #
+          # @param resource_id [String] Query param: The customer's resource (subscription) whose own governance tree to
           #
           # @param x_account_id [String] Header param: Account ID — optional when authenticating with a user JWT (Bearer
           #
@@ -161,13 +176,16 @@ module Stigg
           #
           # @see Stigg::Models::V1Beta::Customers::EntityUnarchiveParams
           def unarchive(id, params)
-            parsed, options = Stigg::V1Beta::Customers::EntityUnarchiveParams.dump_request(params)
+            query_params = [:resource_id]
             header_params = {x_account_id: "x-account-id", x_environment_id: "x-environment-id"}
+            parsed, options = Stigg::V1Beta::Customers::EntityUnarchiveParams.dump_request(params)
+            query = Stigg::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               method: :post,
               path: ["api/v1-beta/customers/%1$s/entities/unarchive", id],
+              query: query.transform_keys(resource_id: "resourceId"),
               headers: parsed.slice(*header_params.keys).transform_keys(header_params),
-              body: parsed.except(*header_params.keys),
+              body: parsed.except(*query_params, *header_params.keys),
               model: Stigg::Models::V1Beta::Customers::EntityUnarchiveResponse,
               options: options
             )
@@ -183,11 +201,13 @@ module Stigg
           # restores it. An entity on an archived entity type fails with 400. Deprecated:
           # use `PUT /api/v1/customers/{id}/entities`.
           #
-          # @overload upsert(id, entities:, x_account_id: nil, x_environment_id: nil, request_options: {})
+          # @overload upsert(id, entities:, resource_id: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
           #
           # @param id [String] Path param: The customer identifier (owner) the entities belong to
           #
           # @param entities [Array<Stigg::Models::V1Beta::Customers::EntityUpsertParams::Entity>] Body param: List of entities to create or update (1-100 entries)
+          #
+          # @param resource_id [String] Query param: The customer's resource (subscription) whose own governance tree to
           #
           # @param x_account_id [String] Header param: Account ID — optional when authenticating with a user JWT (Bearer
           #
@@ -199,13 +219,16 @@ module Stigg
           #
           # @see Stigg::Models::V1Beta::Customers::EntityUpsertParams
           def upsert(id, params)
-            parsed, options = Stigg::V1Beta::Customers::EntityUpsertParams.dump_request(params)
+            query_params = [:resource_id]
             header_params = {x_account_id: "x-account-id", x_environment_id: "x-environment-id"}
+            parsed, options = Stigg::V1Beta::Customers::EntityUpsertParams.dump_request(params)
+            query = Stigg::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               method: :put,
               path: ["api/v1-beta/customers/%1$s/entities", id],
+              query: query.transform_keys(resource_id: "resourceId"),
               headers: parsed.slice(*header_params.keys).transform_keys(header_params),
-              body: parsed.except(*header_params.keys),
+              body: parsed.except(*query_params, *header_params.keys),
               model: Stigg::Models::V1Beta::Customers::EntityUpsertResponse,
               options: options
             )

@@ -101,6 +101,14 @@ module Stigg
           end
           attr_writer :order
 
+          # The customer's resource (subscription) whose own governance tree to use. Omit to
+          # use the customer's tree.
+          sig { returns(T.nilable(String)) }
+          attr_reader :resource_id
+
+          sig { params(resource_id: String).void }
+          attr_writer :resource_id
+
           # Filter by configuration scope: `all` (default), `nodeWide` (`[]` only), or
           # `scoped` (non-empty only).
           sig do
@@ -164,6 +172,7 @@ module Stigg
               min_utilization: Float,
               order:
                 Stigg::V1Beta::Customers::GovernanceListParams::Order::OrSymbol,
+              resource_id: String,
               scope:
                 Stigg::V1Beta::Customers::GovernanceListParams::Scope::OrSymbol,
               sort_by:
@@ -201,6 +210,9 @@ module Stigg
             min_utilization: nil,
             # Sort direction: `asc` or `desc` (default `desc`).
             order: nil,
+            # The customer's resource (subscription) whose own governance tree to use. Omit to
+            # use the customer's tree.
+            resource_id: nil,
             # Filter by configuration scope: `all` (default), `nodeWide` (`[]` only), or
             # `scoped` (non-empty only).
             scope: nil,
@@ -227,6 +239,7 @@ module Stigg
                 min_utilization: Float,
                 order:
                   Stigg::V1Beta::Customers::GovernanceListParams::Order::OrSymbol,
+                resource_id: String,
                 scope:
                   Stigg::V1Beta::Customers::GovernanceListParams::Scope::OrSymbol,
                 sort_by:

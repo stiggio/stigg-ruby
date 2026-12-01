@@ -24,6 +24,7 @@ module Stigg
                 min_utilization: Float,
                 order:
                   Stigg::V1::Events::Beta::CustomerRetrieveGovernanceParams::Order::OrSymbol,
+                resource_id: String,
                 scope:
                   Stigg::V1::Events::Beta::CustomerRetrieveGovernanceParams::Scope::OrSymbol,
                 sort_by:
@@ -66,6 +67,9 @@ module Stigg
               min_utilization: nil,
               # Query param: Sort direction: `asc` or `desc` (default `desc`).
               order: nil,
+              # Query param: The customer's resource (subscription) whose own governance tree to
+              # use. Omit to use the customer's tree.
+              resource_id: nil,
               # Query param: Filter by configuration scope: `all` (default), `nodeWide` (`[]`
               # only), or `scoped` (non-empty only).
               scope: nil,

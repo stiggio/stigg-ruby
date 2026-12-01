@@ -6,6 +6,7 @@ module Stigg
           def retrieve: (
             String entity_id,
             id: String,
+            ?resource_id: String,
             ?x_account_id: String,
             ?x_environment_id: String,
             ?request_options: Stigg::request_opts
@@ -18,6 +19,7 @@ module Stigg
             ?entity_type_id: String,
             ?include_archived: Stigg::Models::V1Beta::Customers::EntityListParams::include_archived,
             ?limit: Integer,
+            ?resource_id: String,
             ?x_account_id: String,
             ?x_environment_id: String,
             ?request_options: Stigg::request_opts
@@ -26,6 +28,7 @@ module Stigg
           def archive: (
             String id,
             ids: ::Array[String],
+            ?resource_id: String,
             ?x_account_id: String,
             ?x_environment_id: String,
             ?request_options: Stigg::request_opts
@@ -34,6 +37,7 @@ module Stigg
           def unarchive: (
             String id,
             ids: ::Array[String],
+            ?resource_id: String,
             ?x_account_id: String,
             ?x_environment_id: String,
             ?request_options: Stigg::request_opts
@@ -42,6 +46,7 @@ module Stigg
           def upsert: (
             String id,
             entities: ::Array[Stigg::V1Beta::Customers::EntityUpsertParams::Entity],
+            ?resource_id: String,
             ?x_account_id: String,
             ?x_environment_id: String,
             ?request_options: Stigg::request_opts

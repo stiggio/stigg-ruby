@@ -18,6 +18,7 @@ module Stigg
                 entity_id: String,
                 feature_id: String,
                 limit: Integer,
+                resource_id: String,
                 x_account_id: String,
                 x_environment_id: String,
                 request_options: Stigg::RequestOptions::OrHash
@@ -44,6 +45,9 @@ module Stigg
               feature_id: nil,
               # Query param: Maximum number of items to return
               limit: nil,
+              # Query param: The customer's resource (subscription) whose own governance tree to
+              # use. Omit to use the customer's tree.
+              resource_id: nil,
               # Header param: Account ID — optional when authenticating with a user JWT (Bearer
               # token); falls back to the user's first membership. Ignored for API-key auth.
               x_account_id: nil,
@@ -66,6 +70,7 @@ module Stigg
                   T::Array[
                     Stigg::V1::Customers::Entities::EntitlementUpsertParams::EntityEntitlement::OrHash
                   ],
+                resource_id: String,
                 x_account_id: String,
                 x_environment_id: String,
                 request_options: Stigg::RequestOptions::OrHash
@@ -78,6 +83,9 @@ module Stigg
               id,
               # Body param: Entity entitlements to upsert (1–100 per request)
               entity_entitlements:,
+              # Query param: The customer's resource (subscription) whose own governance tree to
+              # use. Omit to use the customer's tree.
+              resource_id: nil,
               # Header param: Account ID — optional when authenticating with a user JWT (Bearer
               # token); falls back to the user's first membership. Ignored for API-key auth.
               x_account_id: nil,

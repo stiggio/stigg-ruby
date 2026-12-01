@@ -15,6 +15,7 @@ module Stigg
             params(
               entity_id: String,
               id: String,
+              resource_id: String,
               x_account_id: String,
               x_environment_id: String,
               request_options: Stigg::RequestOptions::OrHash
@@ -25,6 +26,9 @@ module Stigg
             entity_id,
             # Path param: The customer identifier (owner) the entity belongs to
             id:,
+            # Query param: The customer's resource (subscription) whose own governance tree to
+            # use. Omit to use the customer's tree.
+            resource_id: nil,
             # Header param: Account ID — optional when authenticating with a user JWT (Bearer
             # token); falls back to the user's first membership. Ignored for API-key auth.
             x_account_id: nil,
@@ -46,6 +50,7 @@ module Stigg
               include_archived:
                 Stigg::V1::Customers::EntityListParams::IncludeArchived::OrSymbol,
               limit: Integer,
+              resource_id: String,
               x_account_id: String,
               x_environment_id: String,
               request_options: Stigg::RequestOptions::OrHash
@@ -69,6 +74,9 @@ module Stigg
             include_archived: nil,
             # Query param: Maximum number of items to return
             limit: nil,
+            # Query param: The customer's resource (subscription) whose own governance tree to
+            # use. Omit to use the customer's tree.
+            resource_id: nil,
             # Header param: Account ID — optional when authenticating with a user JWT (Bearer
             # token); falls back to the user's first membership. Ignored for API-key auth.
             x_account_id: nil,
@@ -86,6 +94,7 @@ module Stigg
             params(
               id: String,
               ids: T::Array[String],
+              resource_id: String,
               x_account_id: String,
               x_environment_id: String,
               request_options: Stigg::RequestOptions::OrHash
@@ -96,6 +105,9 @@ module Stigg
             id,
             # Body param: Entity identifiers to act on
             ids:,
+            # Query param: The customer's resource (subscription) whose own governance tree to
+            # use. Omit to use the customer's tree.
+            resource_id: nil,
             # Header param: Account ID — optional when authenticating with a user JWT (Bearer
             # token); falls back to the user's first membership. Ignored for API-key auth.
             x_account_id: nil,
@@ -117,6 +129,7 @@ module Stigg
                 T::Array[
                   Stigg::V1::Customers::EntityUpsertParams::Entity::OrHash
                 ],
+              resource_id: String,
               x_account_id: String,
               x_environment_id: String,
               request_options: Stigg::RequestOptions::OrHash
@@ -127,6 +140,9 @@ module Stigg
             id,
             # Body param: List of entities to create or update (1-100 entries)
             entities:,
+            # Query param: The customer's resource (subscription) whose own governance tree to
+            # use. Omit to use the customer's tree.
+            resource_id: nil,
             # Header param: Account ID — optional when authenticating with a user JWT (Bearer
             # token); falls back to the user's first membership. Ignored for API-key auth.
             x_account_id: nil,

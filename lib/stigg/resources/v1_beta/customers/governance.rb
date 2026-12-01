@@ -14,7 +14,7 @@ module Stigg
           # tree can be rebuilt client-side. Usage is read from a periodically-refreshed
           # read model and never gates access.
           #
-          # @overload list(id, after: nil, before: nil, currency_ids: nil, entity_id_search: nil, entity_type_ids: nil, feature_ids: nil, limit: nil, min_utilization: nil, order: nil, scope: nil, sort_by: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
+          # @overload list(id, after: nil, before: nil, currency_ids: nil, entity_id_search: nil, entity_type_ids: nil, feature_ids: nil, limit: nil, min_utilization: nil, order: nil, resource_id: nil, scope: nil, sort_by: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
           #
           # @param id [String] Path param: The customer ID.
           #
@@ -35,6 +35,8 @@ module Stigg
           # @param min_utilization [Float] Query param: Only nodes with utilization ≥ this value (e.g. 0.8 for ≥80%, 1 for
           #
           # @param order [Symbol, Stigg::Models::V1Beta::Customers::GovernanceListParams::Order] Query param: Sort direction: `asc` or `desc` (default `desc`).
+          #
+          # @param resource_id [String] Query param: The customer's resource (subscription) whose own governance tree to
           #
           # @param scope [Symbol, Stigg::Models::V1Beta::Customers::GovernanceListParams::Scope] Query param: Filter by configuration scope: `all` (default), `nodeWide` (`[]` on
           #
@@ -61,6 +63,7 @@ module Stigg
                 :limit,
                 :min_utilization,
                 :order,
+                :resource_id,
                 :scope,
                 :sort_by
               ]
@@ -75,6 +78,7 @@ module Stigg
                 entity_type_ids: "entityTypeIds",
                 feature_ids: "featureIds",
                 min_utilization: "minUtilization",
+                resource_id: "resourceId",
                 sort_by: "sortBy"
               ),
               headers: parsed.except(*query_params).transform_keys(

@@ -63,6 +63,14 @@ module Stigg
           sig { params(limit: Integer).void }
           attr_writer :limit
 
+          # The customer's resource (subscription) whose own governance tree to use. Omit to
+          # use the customer's tree.
+          sig { returns(T.nilable(String)) }
+          attr_reader :resource_id
+
+          sig { params(resource_id: String).void }
+          attr_writer :resource_id
+
           sig { returns(T.nilable(String)) }
           attr_reader :x_account_id
 
@@ -84,6 +92,7 @@ module Stigg
               entity_id: String,
               feature_id: String,
               limit: Integer,
+              resource_id: String,
               x_account_id: String,
               x_environment_id: String,
               request_options: Stigg::RequestOptions::OrHash
@@ -105,6 +114,9 @@ module Stigg
             feature_id: nil,
             # Maximum number of items to return
             limit: nil,
+            # The customer's resource (subscription) whose own governance tree to use. Omit to
+            # use the customer's tree.
+            resource_id: nil,
             x_account_id: nil,
             x_environment_id: nil,
             request_options: {}
@@ -121,6 +133,7 @@ module Stigg
                 entity_id: String,
                 feature_id: String,
                 limit: Integer,
+                resource_id: String,
                 x_account_id: String,
                 x_environment_id: String,
                 request_options: Stigg::RequestOptions

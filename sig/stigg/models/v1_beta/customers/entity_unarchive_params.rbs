@@ -6,6 +6,7 @@ module Stigg
           {
             id: String,
             ids: ::Array[String],
+            resource_id: String,
             x_account_id: String,
             x_environment_id: String
           }
@@ -19,6 +20,10 @@ module Stigg
 
           attr_accessor ids: ::Array[String]
 
+          attr_reader resource_id: String?
+
+          def resource_id=: (String) -> String
+
           attr_reader x_account_id: String?
 
           def x_account_id=: (String) -> String
@@ -30,6 +35,7 @@ module Stigg
           def initialize: (
             id: String,
             ids: ::Array[String],
+            ?resource_id: String,
             ?x_account_id: String,
             ?x_environment_id: String,
             ?request_options: Stigg::request_opts
@@ -38,6 +44,7 @@ module Stigg
           def to_hash: -> {
             id: String,
             ids: ::Array[String],
+            resource_id: String,
             x_account_id: String,
             x_environment_id: String,
             request_options: Stigg::RequestOptions

@@ -15,7 +15,7 @@ module Stigg
           # reset cadence. Deprecated: use
           # `GET /api/v1/customers/{id}/entities/entitlements`.
           #
-          # @overload list(id, after: nil, before: nil, currency_id: nil, entity_id: nil, feature_id: nil, limit: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
+          # @overload list(id, after: nil, before: nil, currency_id: nil, entity_id: nil, feature_id: nil, limit: nil, resource_id: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
           #
           # @param id [String] Path param: The customer identifier (owner) the assignments belong to
           #
@@ -31,6 +31,8 @@ module Stigg
           #
           # @param limit [Integer] Query param: Maximum number of items to return
           #
+          # @param resource_id [String] Query param: The customer's resource (subscription) whose own governance tree to
+          #
           # @param x_account_id [String] Header param: Account ID — optional when authenticating with a user JWT (Bearer
           #
           # @param x_environment_id [String] Header param: Environment ID — required when authenticating with a user JWT (Bea
@@ -41,7 +43,7 @@ module Stigg
           #
           # @see Stigg::Models::V1Beta::Customers::AssignmentListParams
           def list(id, params = {})
-            query_params = [:after, :before, :currency_id, :entity_id, :feature_id, :limit]
+            query_params = [:after, :before, :currency_id, :entity_id, :feature_id, :limit, :resource_id]
             parsed, options = Stigg::V1Beta::Customers::AssignmentListParams.dump_request(params)
             query = Stigg::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
@@ -50,7 +52,8 @@ module Stigg
               query: query.transform_keys(
                 currency_id: "currencyId",
                 entity_id: "entityId",
-                feature_id: "featureId"
+                feature_id: "featureId",
+                resource_id: "resourceId"
               ),
               headers: parsed.except(*query_params).transform_keys(
                 x_account_id: "x-account-id",
@@ -75,11 +78,13 @@ module Stigg
           # `PUT /api/v1/customers/{id}/entities/entitlements` with the body key
           # `entityEntitlements`.
           #
-          # @overload upsert(id, assignments:, x_account_id: nil, x_environment_id: nil, request_options: {})
+          # @overload upsert(id, assignments:, resource_id: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
           #
           # @param id [String] Path param: The customer identifier (owner) the assignments belong to
           #
           # @param assignments [Array<Stigg::Models::V1Beta::Customers::AssignmentUpsertParams::Assignment>] Body param: Assignments to upsert (1–100 per request)
+          #
+          # @param resource_id [String] Query param: The customer's resource (subscription) whose own governance tree to
           #
           # @param x_account_id [String] Header param: Account ID — optional when authenticating with a user JWT (Bearer
           #
@@ -91,13 +96,16 @@ module Stigg
           #
           # @see Stigg::Models::V1Beta::Customers::AssignmentUpsertParams
           def upsert(id, params)
-            parsed, options = Stigg::V1Beta::Customers::AssignmentUpsertParams.dump_request(params)
+            query_params = [:resource_id]
             header_params = {x_account_id: "x-account-id", x_environment_id: "x-environment-id"}
+            parsed, options = Stigg::V1Beta::Customers::AssignmentUpsertParams.dump_request(params)
+            query = Stigg::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               method: :put,
               path: ["api/v1-beta/customers/%1$s/assignments", id],
+              query: query.transform_keys(resource_id: "resourceId"),
               headers: parsed.slice(*header_params.keys).transform_keys(header_params),
-              body: parsed.except(*header_params.keys),
+              body: parsed.except(*query_params, *header_params.keys),
               model: Stigg::Models::V1Beta::Customers::AssignmentUpsertResponse,
               options: options
             )

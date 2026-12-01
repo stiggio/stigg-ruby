@@ -77,6 +77,13 @@ module Stigg
             #   @return [Symbol, Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::Order, nil]
             optional :order, enum: -> { Stigg::V1::Events::Beta::CustomerRetrieveGovernanceParams::Order }
 
+            # @!attribute resource_id
+            #   The customer's resource (subscription) whose own governance tree to use. Omit to
+            #   use the customer's tree.
+            #
+            #   @return [String, nil]
+            optional :resource_id, String
+
             # @!attribute scope
             #   Filter by configuration scope: `all` (default), `nodeWide` (`[]` only), or
             #   `scoped` (non-empty only).
@@ -101,7 +108,7 @@ module Stigg
             #   @return [String, nil]
             optional :x_environment_id, String
 
-            # @!method initialize(id:, after: nil, before: nil, currency_ids: nil, entity_id_search: nil, entity_type_ids: nil, feature_ids: nil, limit: nil, min_utilization: nil, order: nil, scope: nil, sort_by: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
+            # @!method initialize(id:, after: nil, before: nil, currency_ids: nil, entity_id_search: nil, entity_type_ids: nil, feature_ids: nil, limit: nil, min_utilization: nil, order: nil, resource_id: nil, scope: nil, sort_by: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
             #   Some parameter documentations has been truncated, see
             #   {Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams} for more
             #   details.
@@ -125,6 +132,8 @@ module Stigg
             #   @param min_utilization [Float] Only nodes with utilization ≥ this value (e.g. 0.8 for ≥80%, 1 for at/over limit
             #
             #   @param order [Symbol, Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::Order] Sort direction: `asc` or `desc` (default `desc`).
+            #
+            #   @param resource_id [String] The customer's resource (subscription) whose own governance tree to use. Omit to
             #
             #   @param scope [Symbol, Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::Scope] Filter by configuration scope: `all` (default), `nodeWide` (`[]` only), or `scop
             #

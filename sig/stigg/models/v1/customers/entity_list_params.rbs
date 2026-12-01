@@ -10,6 +10,7 @@ module Stigg
             entity_type_id: String,
             include_archived: Stigg::Models::V1::Customers::EntityListParams::include_archived,
             limit: Integer,
+            resource_id: String,
             x_account_id: String,
             x_environment_id: String
           }
@@ -43,6 +44,10 @@ module Stigg
 
           def limit=: (Integer) -> Integer
 
+          attr_reader resource_id: String?
+
+          def resource_id=: (String) -> String
+
           attr_reader x_account_id: String?
 
           def x_account_id=: (String) -> String
@@ -58,6 +63,7 @@ module Stigg
             ?entity_type_id: String,
             ?include_archived: Stigg::Models::V1::Customers::EntityListParams::include_archived,
             ?limit: Integer,
+            ?resource_id: String,
             ?x_account_id: String,
             ?x_environment_id: String,
             ?request_options: Stigg::request_opts
@@ -70,6 +76,7 @@ module Stigg
             entity_type_id: String,
             include_archived: Stigg::Models::V1::Customers::EntityListParams::include_archived,
             limit: Integer,
+            resource_id: String,
             x_account_id: String,
             x_environment_id: String,
             request_options: Stigg::RequestOptions

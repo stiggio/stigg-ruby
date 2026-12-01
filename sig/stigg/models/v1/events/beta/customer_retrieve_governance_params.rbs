@@ -15,6 +15,7 @@ module Stigg
               limit: Integer,
               min_utilization: Float,
               order: Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::order,
+              resource_id: String,
               scope: Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::scope,
               sort_by: Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::sort_by,
               x_account_id: String,
@@ -66,6 +67,10 @@ module Stigg
               Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::order
             ) -> Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::order
 
+            attr_reader resource_id: String?
+
+            def resource_id=: (String) -> String
+
             attr_reader scope: Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::scope?
 
             def scope=: (
@@ -97,6 +102,7 @@ module Stigg
               ?limit: Integer,
               ?min_utilization: Float,
               ?order: Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::order,
+              ?resource_id: String,
               ?scope: Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::scope,
               ?sort_by: Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::sort_by,
               ?x_account_id: String,
@@ -115,6 +121,7 @@ module Stigg
               limit: Integer,
               min_utilization: Float,
               order: Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::order,
+              resource_id: String,
               scope: Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::scope,
               sort_by: Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::sort_by,
               x_account_id: String,

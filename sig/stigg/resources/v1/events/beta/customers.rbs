@@ -15,6 +15,7 @@ module Stigg
               ?limit: Integer,
               ?min_utilization: Float,
               ?order: Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::order,
+              ?resource_id: String,
               ?scope: Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::scope,
               ?sort_by: Stigg::Models::V1::Events::Beta::CustomerRetrieveGovernanceParams::sort_by,
               ?x_account_id: String,

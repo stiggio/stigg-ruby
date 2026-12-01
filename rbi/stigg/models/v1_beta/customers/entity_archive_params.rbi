@@ -23,6 +23,14 @@ module Stigg
           sig { returns(T::Array[String]) }
           attr_accessor :ids
 
+          # The customer's resource (subscription) whose own governance tree to use. Omit to
+          # use the customer's tree.
+          sig { returns(T.nilable(String)) }
+          attr_reader :resource_id
+
+          sig { params(resource_id: String).void }
+          attr_writer :resource_id
+
           sig { returns(T.nilable(String)) }
           attr_reader :x_account_id
 
@@ -39,6 +47,7 @@ module Stigg
             params(
               id: String,
               ids: T::Array[String],
+              resource_id: String,
               x_account_id: String,
               x_environment_id: String,
               request_options: Stigg::RequestOptions::OrHash
@@ -48,6 +57,9 @@ module Stigg
             id:,
             # Entity identifiers to act on
             ids:,
+            # The customer's resource (subscription) whose own governance tree to use. Omit to
+            # use the customer's tree.
+            resource_id: nil,
             x_account_id: nil,
             x_environment_id: nil,
             request_options: {}
@@ -59,6 +71,7 @@ module Stigg
               {
                 id: String,
                 ids: T::Array[String],
+                resource_id: String,
                 x_account_id: String,
                 x_environment_id: String,
                 request_options: Stigg::RequestOptions
