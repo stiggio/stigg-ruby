@@ -12,7 +12,7 @@ module Stigg
           # Creates a new credit grant for a customer with specified amount, type, and
           # optional billing configuration.
           #
-          # @overload create(amount:, currency_id:, customer_id:, display_name:, grant_type:, await_payment_confirmation: nil, billing_information: nil, comment: nil, cost: nil, effective_at: nil, expire_at: nil, metadata: nil, payment_collection_method: nil, priority: nil, resource_id: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
+          # @overload create(amount:, currency_id:, customer_id:, display_name:, grant_type:, await_payment_confirmation: nil, billing_information: nil, comment: nil, cost: nil, effective_at: nil, expire_at: nil, metadata: nil, payment_collection_method: nil, priority: nil, resource_id: nil, idempotency_key: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
           #
           # @param amount [Float] Body param: The credit amount to grant
           #
@@ -44,6 +44,8 @@ module Stigg
           #
           # @param resource_id [String] Body param: The resource ID to scope the grant to
           #
+          # @param idempotency_key [String] Header param: Unique key (1 to 255 printable ASCII characters) that makes the re
+          #
           # @param x_account_id [String] Header param: Account ID — optional when authenticating with a user JWT (Bearer
           #
           # @param x_environment_id [String] Header param: Environment ID — required when authenticating with a user JWT (Bea
@@ -55,7 +57,12 @@ module Stigg
           # @see Stigg::Models::V1::Credits::GrantCreateParams
           def create(params)
             parsed, options = Stigg::V1::Credits::GrantCreateParams.dump_request(params)
-            header_params = {x_account_id: "x-account-id", x_environment_id: "x-environment-id"}
+            header_params =
+              {
+                idempotency_key: "idempotency-key",
+                x_account_id: "x-account-id",
+                x_environment_id: "x-environment-id"
+              }
             @client.request(
               method: :post,
               path: "api/v1/credits/grants",
@@ -125,9 +132,11 @@ module Stigg
           # Voids an existing credit grant, preventing further consumption of the remaining
           # credits.
           #
-          # @overload void(id, x_account_id: nil, x_environment_id: nil, request_options: {})
+          # @overload void(id, idempotency_key: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
           #
           # @param id [String] The unique identifier of the entity
+          #
+          # @param idempotency_key [String] Unique key (1 to 255 printable ASCII characters) that makes the request safe to
           #
           # @param x_account_id [String] Account ID — optional when authenticating with a user JWT (Bearer token); falls
           #
@@ -144,6 +153,7 @@ module Stigg
               method: :post,
               path: ["api/v1/credits/grants/%1$s/void", id],
               headers: parsed.transform_keys(
+                idempotency_key: "idempotency-key",
                 x_account_id: "x-account-id",
                 x_environment_id: "x-environment-id"
               ),

@@ -19,6 +19,7 @@ module Stigg
             payment_collection_method: Stigg::Models::V1::Credits::GrantCreateParams::payment_collection_method,
             priority: Integer,
             resource_id: String,
+            idempotency_key: String,
             x_account_id: String,
             x_environment_id: String
           }
@@ -84,6 +85,10 @@ module Stigg
 
           def resource_id=: (String) -> String
 
+          attr_reader idempotency_key: String?
+
+          def idempotency_key=: (String) -> String
+
           attr_reader x_account_id: String?
 
           def x_account_id=: (String) -> String
@@ -108,6 +113,7 @@ module Stigg
             ?payment_collection_method: Stigg::Models::V1::Credits::GrantCreateParams::payment_collection_method,
             ?priority: Integer,
             ?resource_id: String,
+            ?idempotency_key: String,
             ?x_account_id: String,
             ?x_environment_id: String,
             ?request_options: Stigg::request_opts
@@ -129,6 +135,7 @@ module Stigg
             payment_collection_method: Stigg::Models::V1::Credits::GrantCreateParams::payment_collection_method,
             priority: Integer,
             resource_id: String,
+            idempotency_key: String,
             x_account_id: String,
             x_environment_id: String,
             request_options: Stigg::RequestOptions

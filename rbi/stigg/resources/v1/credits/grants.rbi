@@ -28,6 +28,7 @@ module Stigg
                 Stigg::V1::Credits::GrantCreateParams::PaymentCollectionMethod::OrSymbol,
               priority: Integer,
               resource_id: String,
+              idempotency_key: String,
               x_account_id: String,
               x_environment_id: String,
               request_options: Stigg::RequestOptions::OrHash
@@ -79,6 +80,14 @@ module Stigg
             priority: nil,
             # Body param: The resource ID to scope the grant to
             resource_id: nil,
+            # Header param: Unique key (1 to 255 printable ASCII characters) that makes the
+            # request safe to retry. A retry with the same key returns the first response,
+            # marked with an `Idempotent-Replayed: true` header, instead of running the
+            # request again. A request that is still running, or whose outcome could not be
+            # recovered, returns 409. A key that was already used for another request
+            # returns 422. The API keeps a key for 48 hours per environment; after that, the
+            # same key runs as a new request.
+            idempotency_key: nil,
             # Header param: Account ID — optional when authenticating with a user JWT (Bearer
             # token); falls back to the user's first membership. Ignored for API-key auth.
             x_account_id: nil,
@@ -142,6 +151,7 @@ module Stigg
           sig do
             params(
               id: String,
+              idempotency_key: String,
               x_account_id: String,
               x_environment_id: String,
               request_options: Stigg::RequestOptions::OrHash
@@ -150,6 +160,14 @@ module Stigg
           def void(
             # The unique identifier of the entity
             id,
+            # Unique key (1 to 255 printable ASCII characters) that makes the request safe to
+            # retry. A retry with the same key returns the first response, marked with an
+            # `Idempotent-Replayed: true` header, instead of running the request again. A
+            # request that is still running, or whose outcome could not be recovered,
+            # returns 409. A key that was already used for another request returns 422. The
+            # API keeps a key for 48 hours per environment; after that, the same key runs as a
+            # new request.
+            idempotency_key: nil,
             # Account ID — optional when authenticating with a user JWT (Bearer token); falls
             # back to the user's first membership. Ignored for API-key auth.
             x_account_id: nil,
