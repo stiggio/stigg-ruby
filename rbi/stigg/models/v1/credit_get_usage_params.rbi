@@ -30,7 +30,10 @@ module Stigg
         sig { params(before: String).void }
         attr_writer :before
 
-        # Filter by currency ID
+        # Filter by currency ID. Optional. When omitted, defaults to the oldest active
+        # currency in the environment by creation date. Archived currencies are excluded
+        # from the default. If the default currency has no usage for this customer,
+        # `series` is empty. The response's `currency` field shows which currency was used
         sig { returns(T.nilable(String)) }
         attr_reader :currency_id
 
@@ -129,7 +132,10 @@ module Stigg
           after: nil,
           # Return items that come before this cursor
           before: nil,
-          # Filter by currency ID
+          # Filter by currency ID. Optional. When omitted, defaults to the oldest active
+          # currency in the environment by creation date. Archived currencies are excluded
+          # from the default. If the default currency has no usage for this customer,
+          # `series` is empty. The response's `currency` field shows which currency was used
           currency_id: nil,
           # End date for the credit usage time range (ISO 8601). Defaults to now when
           # startDate is provided

@@ -70,7 +70,7 @@ module Stigg
         #
         # @param before [String] Query param: Return items that come before this cursor
         #
-        # @param currency_id [String] Query param: Filter by currency ID
+        # @param currency_id [String] Query param: Filter by currency ID. Optional. When omitted, defaults to the olde
         #
         # @param end_date [Time] Query param: End date for the credit usage time range (ISO 8601). Defaults to no
         #
