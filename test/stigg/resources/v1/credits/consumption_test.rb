@@ -7,12 +7,7 @@ class Stigg::Test::Resources::V1::Credits::ConsumptionTest < Stigg::Test::Resour
     skip("Mock server tests are disabled")
 
     response =
-      @stigg.v1.credits.consumption.consume(
-        amount: 1,
-        currency_id: "currencyId",
-        customer_id: "customerId",
-        idempotency_key: "x"
-      )
+      @stigg.v1.credits.consumption.consume(amount: 1, currency_id: "currencyId", customer_id: "customerId")
 
     assert_pattern do
       response => Stigg::Models::V1::Credits::ConsumptionConsumeResponse

@@ -7,10 +7,11 @@ module Stigg
             amount: Float,
             currency_id: String,
             customer_id: String,
-            idempotency_key: String,
             created_at: Time,
             dimensions: ::Hash[Symbol, Stigg::Models::V1::Credits::ConsumptionConsumeParams::dimension],
+            body_idempotency_key: String,
             resource_id: String,
+            header_idempotency_key: String,
             x_account_id: String,
             x_environment_id: String
           }
@@ -26,8 +27,6 @@ module Stigg
 
           attr_accessor customer_id: String
 
-          attr_accessor idempotency_key: String
-
           attr_reader created_at: Time?
 
           def created_at=: (Time) -> Time
@@ -38,9 +37,17 @@ module Stigg
             ::Hash[Symbol, Stigg::Models::V1::Credits::ConsumptionConsumeParams::dimension]
           ) -> ::Hash[Symbol, Stigg::Models::V1::Credits::ConsumptionConsumeParams::dimension]
 
+          attr_reader body_idempotency_key: String?
+
+          def body_idempotency_key=: (String) -> String
+
           attr_reader resource_id: String?
 
           def resource_id=: (String) -> String
+
+          attr_reader header_idempotency_key: String?
+
+          def header_idempotency_key=: (String) -> String
 
           attr_reader x_account_id: String?
 
@@ -54,10 +61,11 @@ module Stigg
             amount: Float,
             currency_id: String,
             customer_id: String,
-            idempotency_key: String,
             ?created_at: Time,
             ?dimensions: ::Hash[Symbol, Stigg::Models::V1::Credits::ConsumptionConsumeParams::dimension],
+            ?body_idempotency_key: String,
             ?resource_id: String,
+            ?header_idempotency_key: String,
             ?x_account_id: String,
             ?x_environment_id: String,
             ?request_options: Stigg::request_opts
@@ -67,10 +75,11 @@ module Stigg
             amount: Float,
             currency_id: String,
             customer_id: String,
-            idempotency_key: String,
             created_at: Time,
             dimensions: ::Hash[Symbol, Stigg::Models::V1::Credits::ConsumptionConsumeParams::dimension],
+            body_idempotency_key: String,
             resource_id: String,
+            header_idempotency_key: String,
             x_account_id: String,
             x_environment_id: String,
             request_options: Stigg::RequestOptions

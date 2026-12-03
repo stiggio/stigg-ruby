@@ -137,7 +137,7 @@ module Stigg
             sig { params(resource_id: String).void }
             attr_writer :resource_id
 
-            # Request body for consuming credits directly from a wallet
+            # A single credit consumption in an asynchronous batch
             sig do
               params(
                 amount: Float,

@@ -80,7 +80,7 @@ module Stigg
             optional :resource_id, String, api_name: :resourceId
 
             # @!method initialize(amount:, currency_id:, customer_id:, idempotency_key:, created_at: nil, dimensions: nil, resource_id: nil)
-            #   Request body for consuming credits directly from a wallet
+            #   A single credit consumption in an asynchronous batch
             #
             #   @param amount [Float] The amount of credits to consume
             #

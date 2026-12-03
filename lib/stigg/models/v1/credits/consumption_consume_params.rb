@@ -27,12 +27,6 @@ module Stigg
           #   @return [String]
           required :customer_id, String, api_name: :customerId
 
-          # @!attribute idempotency_key
-          #   A unique key used to deduplicate the consumption (required)
-          #
-          #   @return [String]
-          required :idempotency_key, String, api_name: :idempotencyKey
-
           # @!attribute created_at
           #   Optional timestamp the consumption is attributed to
           #
@@ -46,11 +40,25 @@ module Stigg
           optional :dimensions,
                    -> { Stigg::Internal::Type::HashOf[union: Stigg::V1::Credits::ConsumptionConsumeParams::Dimension] }
 
+          # @!attribute body_idempotency_key
+          #   @deprecated
+          #
+          #   Deprecated: send the Idempotency-Key header instead. A unique key used to
+          #   deduplicate the consumption. A request must send this key or the header.
+          #
+          #   @return [String, nil]
+          optional :body_idempotency_key, String, api_name: :idempotencyKey
+
           # @!attribute resource_id
           #   Optional resource the consumption is attributed to
           #
           #   @return [String, nil]
           optional :resource_id, String, api_name: :resourceId
+
+          # @!attribute header_idempotency_key
+          #
+          #   @return [String, nil]
+          optional :header_idempotency_key, String
 
           # @!attribute x_account_id
           #
@@ -62,20 +70,25 @@ module Stigg
           #   @return [String, nil]
           optional :x_environment_id, String
 
-          # @!method initialize(amount:, currency_id:, customer_id:, idempotency_key:, created_at: nil, dimensions: nil, resource_id: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
+          # @!method initialize(amount:, currency_id:, customer_id:, created_at: nil, dimensions: nil, body_idempotency_key: nil, resource_id: nil, header_idempotency_key: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
+          #   Some parameter documentations has been truncated, see
+          #   {Stigg::Models::V1::Credits::ConsumptionConsumeParams} for more details.
+          #
           #   @param amount [Float] The amount of credits to consume
           #
           #   @param currency_id [String] The credit currency to consume from (required)
           #
           #   @param customer_id [String] The customer to consume credits from (required)
           #
-          #   @param idempotency_key [String] A unique key used to deduplicate the consumption (required)
-          #
           #   @param created_at [Time] Optional timestamp the consumption is attributed to
           #
           #   @param dimensions [Hash{Symbol=>String, Float, Boolean}] Optional dimensions describing the consumption
           #
+          #   @param body_idempotency_key [String] Deprecated: send the Idempotency-Key header instead. A unique key used to dedupl
+          #
           #   @param resource_id [String] Optional resource the consumption is attributed to
+          #
+          #   @param header_idempotency_key [String]
           #
           #   @param x_account_id [String]
           #

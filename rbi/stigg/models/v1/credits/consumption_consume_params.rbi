@@ -28,10 +28,6 @@ module Stigg
           sig { returns(String) }
           attr_accessor :customer_id
 
-          # A unique key used to deduplicate the consumption (required)
-          sig { returns(String) }
-          attr_accessor :idempotency_key
-
           # Optional timestamp the consumption is attributed to
           sig { returns(T.nilable(Time)) }
           attr_reader :created_at
@@ -63,12 +59,26 @@ module Stigg
           end
           attr_writer :dimensions
 
+          # Deprecated: send the Idempotency-Key header instead. A unique key used to
+          # deduplicate the consumption. A request must send this key or the header.
+          sig { returns(T.nilable(String)) }
+          attr_reader :body_idempotency_key
+
+          sig { params(body_idempotency_key: String).void }
+          attr_writer :body_idempotency_key
+
           # Optional resource the consumption is attributed to
           sig { returns(T.nilable(String)) }
           attr_reader :resource_id
 
           sig { params(resource_id: String).void }
           attr_writer :resource_id
+
+          sig { returns(T.nilable(String)) }
+          attr_reader :header_idempotency_key
+
+          sig { params(header_idempotency_key: String).void }
+          attr_writer :header_idempotency_key
 
           sig { returns(T.nilable(String)) }
           attr_reader :x_account_id
@@ -87,14 +97,15 @@ module Stigg
               amount: Float,
               currency_id: String,
               customer_id: String,
-              idempotency_key: String,
               created_at: Time,
               dimensions:
                 T::Hash[
                   Symbol,
                   Stigg::V1::Credits::ConsumptionConsumeParams::Dimension::Variants
                 ],
+              body_idempotency_key: String,
               resource_id: String,
+              header_idempotency_key: String,
               x_account_id: String,
               x_environment_id: String,
               request_options: Stigg::RequestOptions::OrHash
@@ -107,14 +118,16 @@ module Stigg
             currency_id:,
             # The customer to consume credits from (required)
             customer_id:,
-            # A unique key used to deduplicate the consumption (required)
-            idempotency_key:,
             # Optional timestamp the consumption is attributed to
             created_at: nil,
             # Optional dimensions describing the consumption
             dimensions: nil,
+            # Deprecated: send the Idempotency-Key header instead. A unique key used to
+            # deduplicate the consumption. A request must send this key or the header.
+            body_idempotency_key: nil,
             # Optional resource the consumption is attributed to
             resource_id: nil,
+            header_idempotency_key: nil,
             x_account_id: nil,
             x_environment_id: nil,
             request_options: {}
@@ -127,14 +140,15 @@ module Stigg
                 amount: Float,
                 currency_id: String,
                 customer_id: String,
-                idempotency_key: String,
                 created_at: Time,
                 dimensions:
                   T::Hash[
                     Symbol,
                     Stigg::V1::Credits::ConsumptionConsumeParams::Dimension::Variants
                   ],
+                body_idempotency_key: String,
                 resource_id: String,
+                header_idempotency_key: String,
                 x_account_id: String,
                 x_environment_id: String,
                 request_options: Stigg::RequestOptions

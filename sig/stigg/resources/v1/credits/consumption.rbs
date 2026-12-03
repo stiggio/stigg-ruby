@@ -7,10 +7,11 @@ module Stigg
             amount: Float,
             currency_id: String,
             customer_id: String,
-            idempotency_key: String,
             ?created_at: Time,
             ?dimensions: ::Hash[Symbol, Stigg::Models::V1::Credits::ConsumptionConsumeParams::dimension],
+            ?body_idempotency_key: String,
             ?resource_id: String,
+            ?header_idempotency_key: String,
             ?x_account_id: String,
             ?x_environment_id: String,
             ?request_options: Stigg::request_opts
