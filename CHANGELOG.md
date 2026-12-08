@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.1.0-beta.67](https://github.com/stiggio/stigg-ruby/compare/v0.1.0-beta.66...v0.1.0-beta.67) (2026-12-08)
+
+
+### Features
+
+* send an Idempotency-Key header on writes ([1f94da5](https://github.com/stiggio/stigg-ruby/commit/1f94da56f9ec66a2b987d2e1b5c08251cd236275))
+
+
+### Bug Fixes
+
+* sync OpenAPI spec from stigg-api ([b3b64b4](https://github.com/stiggio/stigg-ruby/commit/b3b64b43bc1f9c04a2734363bde2034cfb08cafe))
+* sync OpenAPI spec from stigg-api ([bea0001](https://github.com/stiggio/stigg-ruby/commit/bea0001de18bd4d450558ec6c781c766daf8cb72))
+
+
+### Chores
+
+* normalize version.rb to gem prerelease format for stlc codegen ([258ef76](https://github.com/stiggio/stigg-ruby/commit/258ef76d02fca0bf5b7f86ea15da50e5b5c13003))
+
 ## [0.1.0-beta.66](https://github.com/stiggio/stigg-ruby/compare/v0.1.0-beta.65...v0.1.0-beta.66) (2026-12-03)
 
 
