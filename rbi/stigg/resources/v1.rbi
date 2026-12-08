@@ -3,6 +3,10 @@
 module Stigg
   module Resources
     class V1
+      # Operations related to plans
+      sig { returns(Stigg::Resources::V1::Plans) }
+      attr_reader :plans
+
       sig { returns(Stigg::Resources::V1::Customers) }
       attr_reader :customers
 
@@ -27,10 +31,6 @@ module Stigg
       # Operations related to addons
       sig { returns(Stigg::Resources::V1::Addons) }
       attr_reader :addons
-
-      # Operations related to plans
-      sig { returns(Stigg::Resources::V1::Plans) }
-      attr_reader :plans
 
       # Operations related to usage & metering
       sig { returns(Stigg::Resources::V1::Usage) }

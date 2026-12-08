@@ -280,6 +280,50 @@ class StiggTest < Minitest::Test
     end
   end
 
+  def test_client_default_idempotency_key_on_writes
+    stub_request(:post, "http://localhost/api/v1/plans").to_return_json(status: 500, body: {})
+
+    stigg = Stigg::Client.new(base_url: "http://localhost", api_key: "My API Key")
+
+    assert_raises(Stigg::Errors::InternalServerError) do
+      stigg.v1.plans.create(
+        id: "id",
+        display_name: "displayName",
+        product_id: "productId",
+        request_options: {max_retries: 1}
+      )
+    end
+
+    headers = []
+    assert_requested(:any, /./, times: 2) do
+      header = _1.headers.transform_keys(&:downcase).fetch("idempotency-key")
+      headers << header
+      refute_empty(header)
+    end
+
+    assert_equal(*headers)
+  end
+
+  def test_request_option_idempotency_key_on_writes
+    stub_request(:get, "http://localhost/api/v1/customers/x").to_return_json(status: 500, body: {})
+
+    stigg = Stigg::Client.new(base_url: "http://localhost", api_key: "My API Key")
+
+    assert_raises(Stigg::Errors::InternalServerError) do
+      stigg.v1.customers.retrieve(
+        "x",
+        request_options: {max_retries: 1, idempotency_key: "user-supplied-key"}
+      )
+    end
+
+    assert_requested(
+      :any,
+      /./,
+      headers: {"idempotency-key" => "user-supplied-key"},
+      times: 2
+    )
+  end
+
   def test_default_headers
     stub_request(:get, "http://localhost/api/v1/customers/x").to_return_json(status: 200, body: {})
 

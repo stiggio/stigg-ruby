@@ -1,6 +1,8 @@
 module Stigg
   module Resources
     class V1
+      attr_reader plans: Stigg::Resources::V1::Plans
+
       attr_reader customers: Stigg::Resources::V1::Customers
 
       attr_reader subscriptions: Stigg::Resources::V1::Subscriptions
@@ -14,8 +16,6 @@ module Stigg
       attr_reader features: Stigg::Resources::V1::Features
 
       attr_reader addons: Stigg::Resources::V1::Addons
-
-      attr_reader plans: Stigg::Resources::V1::Plans
 
       attr_reader usage: Stigg::Resources::V1::Usage
 

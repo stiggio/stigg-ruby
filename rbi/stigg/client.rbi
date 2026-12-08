@@ -35,7 +35,8 @@ module Stigg
         max_retries: Integer,
         timeout: Float,
         initial_retry_delay: Float,
-        max_retry_delay: Float
+        max_retry_delay: Float,
+        idempotency_header: String
       ).returns(T.attached_class)
     end
     def self.new(
@@ -48,7 +49,8 @@ module Stigg
       max_retries: Stigg::Client::DEFAULT_MAX_RETRIES,
       timeout: Stigg::Client::DEFAULT_TIMEOUT_IN_SECONDS,
       initial_retry_delay: Stigg::Client::DEFAULT_INITIAL_RETRY_DELAY,
-      max_retry_delay: Stigg::Client::DEFAULT_MAX_RETRY_DELAY
+      max_retry_delay: Stigg::Client::DEFAULT_MAX_RETRY_DELAY,
+      idempotency_header: "Idempotency-Key"
     )
     end
   end

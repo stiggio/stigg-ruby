@@ -20,12 +20,6 @@ module Stigg
           attr_accessor :id
 
           sig { returns(T.nilable(String)) }
-          attr_reader :idempotency_key
-
-          sig { params(idempotency_key: String).void }
-          attr_writer :idempotency_key
-
-          sig { returns(T.nilable(String)) }
           attr_reader :x_account_id
 
           sig { params(x_account_id: String).void }
@@ -40,7 +34,6 @@ module Stigg
           sig do
             params(
               id: String,
-              idempotency_key: String,
               x_account_id: String,
               x_environment_id: String,
               request_options: Stigg::RequestOptions::OrHash
@@ -48,7 +41,6 @@ module Stigg
           end
           def self.new(
             id:,
-            idempotency_key: nil,
             x_account_id: nil,
             x_environment_id: nil,
             request_options: {}
@@ -59,7 +51,6 @@ module Stigg
             override.returns(
               {
                 id: String,
-                idempotency_key: String,
                 x_account_id: String,
                 x_environment_id: String,
                 request_options: Stigg::RequestOptions

@@ -152,12 +152,6 @@ module Stigg
           attr_writer :resource_id
 
           sig { returns(T.nilable(String)) }
-          attr_reader :idempotency_key
-
-          sig { params(idempotency_key: String).void }
-          attr_writer :idempotency_key
-
-          sig { returns(T.nilable(String)) }
           attr_reader :x_account_id
 
           sig { params(x_account_id: String).void }
@@ -189,7 +183,6 @@ module Stigg
                 Stigg::V1::Credits::GrantCreateParams::PaymentCollectionMethod::OrSymbol,
               priority: Integer,
               resource_id: String,
-              idempotency_key: String,
               x_account_id: String,
               x_environment_id: String,
               request_options: Stigg::RequestOptions::OrHash
@@ -241,7 +234,6 @@ module Stigg
             priority: nil,
             # The resource ID to scope the grant to
             resource_id: nil,
-            idempotency_key: nil,
             x_account_id: nil,
             x_environment_id: nil,
             request_options: {}
@@ -269,7 +261,6 @@ module Stigg
                   Stigg::V1::Credits::GrantCreateParams::PaymentCollectionMethod::OrSymbol,
                 priority: Integer,
                 resource_id: String,
-                idempotency_key: String,
                 x_account_id: String,
                 x_environment_id: String,
                 request_options: Stigg::RequestOptions

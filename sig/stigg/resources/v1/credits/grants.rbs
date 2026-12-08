@@ -19,7 +19,6 @@ module Stigg
             ?payment_collection_method: Stigg::Models::V1::Credits::GrantCreateParams::payment_collection_method,
             ?priority: Integer,
             ?resource_id: String,
-            ?idempotency_key: String,
             ?x_account_id: String,
             ?x_environment_id: String,
             ?request_options: Stigg::request_opts
@@ -40,7 +39,6 @@ module Stigg
 
           def `void`: (
             String id,
-            ?idempotency_key: String,
             ?x_account_id: String,
             ?x_environment_id: String,
             ?request_options: Stigg::request_opts

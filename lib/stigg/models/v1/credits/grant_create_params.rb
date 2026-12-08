@@ -124,11 +124,6 @@ module Stigg
           #   @return [String, nil]
           optional :resource_id, String, api_name: :resourceId
 
-          # @!attribute idempotency_key
-          #
-          #   @return [String, nil]
-          optional :idempotency_key, String
-
           # @!attribute x_account_id
           #
           #   @return [String, nil]
@@ -139,7 +134,7 @@ module Stigg
           #   @return [String, nil]
           optional :x_environment_id, String
 
-          # @!method initialize(amount:, currency_id:, customer_id:, display_name:, grant_type:, await_payment_confirmation: nil, billing_information: nil, comment: nil, cost: nil, effective_at: nil, expire_at: nil, metadata: nil, payment_collection_method: nil, priority: nil, resource_id: nil, idempotency_key: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
+          # @!method initialize(amount:, currency_id:, customer_id:, display_name:, grant_type:, await_payment_confirmation: nil, billing_information: nil, comment: nil, cost: nil, effective_at: nil, expire_at: nil, metadata: nil, payment_collection_method: nil, priority: nil, resource_id: nil, x_account_id: nil, x_environment_id: nil, request_options: {})
           #   Some parameter documentations has been truncated, see
           #   {Stigg::Models::V1::Credits::GrantCreateParams} for more details.
           #
@@ -172,8 +167,6 @@ module Stigg
           #   @param priority [Integer] Determines which grant is drawn down first when the customer has multiple active
           #
           #   @param resource_id [String] The resource ID to scope the grant to
-          #
-          #   @param idempotency_key [String]
           #
           #   @param x_account_id [String]
           #

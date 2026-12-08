@@ -438,8 +438,8 @@ module Stigg
         # @return [Hash{Symbol=>Object}]
         #
         # @example
-        #   # `customer_integration_response` is a `Stigg::V1::CustomerIntegrationResponse`
-        #   customer_integration_response => {
+        #   # `plan` is a `Stigg::V1::Plan`
+        #   plan => {
         #     data: data
         #   }
         def deconstruct_keys(keys)

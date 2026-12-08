@@ -3,6 +3,10 @@
 module Stigg
   module Resources
     class V1
+      # Operations related to plans
+      # @return [Stigg::Resources::V1::Plans]
+      attr_reader :plans
+
       # @return [Stigg::Resources::V1::Customers]
       attr_reader :customers
 
@@ -28,10 +32,6 @@ module Stigg
       # @return [Stigg::Resources::V1::Addons]
       attr_reader :addons
 
-      # Operations related to plans
-      # @return [Stigg::Resources::V1::Plans]
-      attr_reader :plans
-
       # Operations related to usage & metering
       # @return [Stigg::Resources::V1::Usage]
       attr_reader :usage
@@ -51,6 +51,7 @@ module Stigg
       # @param client [Stigg::Client]
       def initialize(client:)
         @client = client
+        @plans = Stigg::Resources::V1::Plans.new(client: client)
         @customers = Stigg::Resources::V1::Customers.new(client: client)
         @subscriptions = Stigg::Resources::V1::Subscriptions.new(client: client)
         @coupons = Stigg::Resources::V1::Coupons.new(client: client)
@@ -58,7 +59,6 @@ module Stigg
         @credits = Stigg::Resources::V1::Credits.new(client: client)
         @features = Stigg::Resources::V1::Features.new(client: client)
         @addons = Stigg::Resources::V1::Addons.new(client: client)
-        @plans = Stigg::Resources::V1::Plans.new(client: client)
         @usage = Stigg::Resources::V1::Usage.new(client: client)
         @products = Stigg::Resources::V1::Products.new(client: client)
         @contracts = Stigg::Resources::V1::Contracts.new(client: client)

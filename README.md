@@ -232,25 +232,25 @@ stigg.v1.customers.retrieve("REPLACE_ME", **params)
 Since this library does not depend on `sorbet-runtime`, it cannot provide [`T::Enum`](https://sorbet.org/docs/tenum) instances. Instead, we provide "tagged symbols" instead, which is always a primitive at runtime:
 
 ```ruby
-# :usd
-puts(Stigg::V1::CustomerUpdateParams::BillingCurrency::USD)
+# :FREE
+puts(Stigg::V1::PlanCreateParams::PricingType::FREE)
 
-# Revealed type: `T.all(Stigg::V1::CustomerUpdateParams::BillingCurrency, Symbol)`
-T.reveal_type(Stigg::V1::CustomerUpdateParams::BillingCurrency::USD)
+# Revealed type: `T.all(Stigg::V1::PlanCreateParams::PricingType, Symbol)`
+T.reveal_type(Stigg::V1::PlanCreateParams::PricingType::FREE)
 ```
 
 Enum parameters have a "relaxed" type, so you can either pass in enum constants or their literal value:
 
 ```ruby
 # Using the enum constants preserves the tagged type information:
-stigg.v1.customers.update(
-  billing_currency: Stigg::V1::CustomerUpdateParams::BillingCurrency::USD,
+stigg.v1.plans.create(
+  pricing_type: Stigg::V1::PlanCreateParams::PricingType::FREE,
   # …
 )
 
 # Literal values are also permissible:
-stigg.v1.customers.update(
-  billing_currency: :usd,
+stigg.v1.plans.create(
+  pricing_type: :FREE,
   # …
 )
 ```

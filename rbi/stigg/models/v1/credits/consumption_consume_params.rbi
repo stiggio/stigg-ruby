@@ -62,10 +62,10 @@ module Stigg
           # Deprecated: send the Idempotency-Key header instead. A unique key used to
           # deduplicate the consumption. A request must send this key or the header.
           sig { returns(T.nilable(String)) }
-          attr_reader :body_idempotency_key
+          attr_reader :idempotency_key
 
-          sig { params(body_idempotency_key: String).void }
-          attr_writer :body_idempotency_key
+          sig { params(idempotency_key: String).void }
+          attr_writer :idempotency_key
 
           # Optional resource the consumption is attributed to
           sig { returns(T.nilable(String)) }
@@ -73,12 +73,6 @@ module Stigg
 
           sig { params(resource_id: String).void }
           attr_writer :resource_id
-
-          sig { returns(T.nilable(String)) }
-          attr_reader :header_idempotency_key
-
-          sig { params(header_idempotency_key: String).void }
-          attr_writer :header_idempotency_key
 
           sig { returns(T.nilable(String)) }
           attr_reader :x_account_id
@@ -103,9 +97,8 @@ module Stigg
                   Symbol,
                   Stigg::V1::Credits::ConsumptionConsumeParams::Dimension::Variants
                 ],
-              body_idempotency_key: String,
+              idempotency_key: String,
               resource_id: String,
-              header_idempotency_key: String,
               x_account_id: String,
               x_environment_id: String,
               request_options: Stigg::RequestOptions::OrHash
@@ -124,10 +117,9 @@ module Stigg
             dimensions: nil,
             # Deprecated: send the Idempotency-Key header instead. A unique key used to
             # deduplicate the consumption. A request must send this key or the header.
-            body_idempotency_key: nil,
+            idempotency_key: nil,
             # Optional resource the consumption is attributed to
             resource_id: nil,
-            header_idempotency_key: nil,
             x_account_id: nil,
             x_environment_id: nil,
             request_options: {}
@@ -146,9 +138,8 @@ module Stigg
                     Symbol,
                     Stigg::V1::Credits::ConsumptionConsumeParams::Dimension::Variants
                   ],
-                body_idempotency_key: String,
+                idempotency_key: String,
                 resource_id: String,
-                header_idempotency_key: String,
                 x_account_id: String,
                 x_environment_id: String,
                 request_options: Stigg::RequestOptions
