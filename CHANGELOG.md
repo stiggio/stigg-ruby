@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.0-beta.69](https://github.com/stiggio/stigg-ruby/compare/v0.1.0-beta.68...v0.1.0-beta.69) (2026-12-09)
+
+
+### Bug Fixes
+
+* sync OpenAPI spec from stigg-api ([ae74243](https://github.com/stiggio/stigg-ruby/commit/ae742431dff2eb1dcee4c59c680d88212f452336))
+
+
+### Chores
+
+* normalize version.rb to gem prerelease format for stlc codegen ([4c7a560](https://github.com/stiggio/stigg-ruby/commit/4c7a560283726ffafefd23795ff83674b989b427))
+
 ## [0.1.0-beta.68](https://github.com/stiggio/stigg-ruby/compare/v0.1.0-beta.67...v0.1.0-beta.68) (2026-12-09)
 
 
